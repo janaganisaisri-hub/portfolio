@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Janagani Saisri • Portfolio</title>
+
+  <!-- INTERNAL CSS ONLY -->
+  <style>
+    :root{
+      --bg:#0b0f17;
+      --card:#0f1624;
+      --glass:rgba(255,255,255,.06);
+      --text:#e6edf3;
+      --muted:#9fb3c8;
+      --brand:#58a6ff;
+      --brand-2:#7cddff;
+      --ring:rgba(88,166,255,.35);
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+      --radius:18px;
+      --radius-sm:12px;
+      --maxw:1120px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:radial-gradient(1200px 800px at 70% -10%,rgba(88,166,255,.15),transparent 60%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,Arial,sans-serif}
+    img{max-width:100%;display:block}
+    a{color:var(--brand);text-decoration:none}
+    .container{max-width:var(--maxw);margin:auto;padding:0 20px}
+
+    /* nav */
+    header{position:sticky;top:0;z-index:50;background:linear-gradient(to bottom,rgba(11,15,23,.9),rgba(11,15,23,.55));backdrop-filter:saturate(140%) blur(10px);border-bottom:1px solid rgba(255,255,255,.06)}
+    .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+    .logo{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.3px}
+    .logo-badge{width:28px;height:28px;border-radius:10px;background:linear-gradient(135deg,var(--brand),var(--brand-2));box-shadow:0 10px 20px var(--ring)}
+    .nav ul{display:flex;gap:18px;list-style:none;margin:0;padding:0}
+    .nav a{padding:10px 12px;border-radius:10px;color:var(--text)}
+    .nav a:hover{background:var(--glass);box-shadow:0 0 0 6px var(--ring) inset}
+
+    /* hero */
+    .hero{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center;padding:64px 0}
+    .tag{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid rgba(255,255,255,.08);border-radius:999px;background:var(--glass)}
+    .tag-dot{width:8px;height:8px;border-radius:50%;background:var(--brand)}
+    h1{font-size:clamp(28px,4.2vw,50px);line-height:1.12;margin:14px 0 10px}
+    .lead{color:var(--muted);font-size:clamp(15px,1.4vw,18px);max-width:60ch}
+    .cta{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap}
+    .btn{padding:12px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.03));color:var(--text);box-shadow:var(--shadow)}
+    .btn-primary{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#06111a;border:none}
+    .btn:hover{transform:translateY(-1px);filter:saturate(110%)}
+    .hero-card{border:1px solid rgba(255,255,255,.08);background:radial-gradient(400px 200px at 140% -10%,rgba(124,221,255,.12),transparent),var(--card);padding:18px;border-radius:var(--radius);box-shadow:var(--shadow)}
+    .hero-card img{border-radius:14px;aspect-ratio:1/1;object-fit:cover}
+
+    /* sections */
+    section{padding:54px 0}
+    .section-title{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+    .section-title h2{margin:0;font-size:clamp(22px,2.6vw,30px)}
+    .rule{flex:1;height:1px;background:linear-gradient(90deg,rgba(255,255,255,.14),transparent)}
+
+    /* grid cards */
+    .grid{display:grid;gap:16px}
+    @media (min-width:720px){.grid-cols-2{grid-template-columns:repeat(2,1fr)}}
+    @media (min-width:980px){.grid-cols-3{grid-template-columns:repeat(3,1fr)}}
+
+    .card{border:1px solid rgba(255,255,255,.08);background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));border-radius:var(--radius-sm);padding:18px;box-shadow:var(--shadow);transition:.25s transform,.25s border-color}
+    .card:hover{transform:translateY(-4px);border-color:rgba(124,221,255,.35)}
+    .card h3{margin:0 0 6px;font-size:18px}
+    .muted{color:var(--muted)}
+    .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+    .chip{padding:6px 10px;border-radius:999px;background:var(--glass);border:1px solid rgba(255,255,255,.08);font-size:12px}
+
+    /* project thumbs */
+    .thumb{border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.08);margin-bottom:12px;background:#0b0f17}
+    .project-links{display:flex;gap:10px;margin-top:8px}
+    .link{font-size:13px;padding:8px 10px;border-radius:10px;background:var(--glass);border:1px solid rgba(255,255,255,.08)}
+    .link:hover{border-color:rgba(124,221,255,.35)}
+
+    /* contact block */
+    .contact-block{display:grid;gap:16px}
+    @media (min-width:860px){.contact-block{grid-template-columns:1.2fr .8fr}}
+    .form{display:grid;gap:10px}
+    .input{padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);color:var(--text)}
+    textarea.input{min-height:120px;resize:vertical}
+
+    /* footer */
+    footer{padding:28px 0;border-top:1px solid rgba(255,255,255,.08);color:var(--muted);text-align:center}
+
+    /* small utils */
+    .row{display:flex;gap:12px;flex-wrap:wrap}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  </style>
+</head>
+<body>
+  <!-- NAV -->
+  <header>
+    <div class="container nav">
+      <div class="logo">
+        <div class="logo-badge" aria-hidden="true"></div>
+        <span>Janagani&nbsp;Saisri</span>
+      </div>
+      <nav aria-label="Primary">
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#blog">Blog</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a class="btn btn-primary" href="./assets/Janagani_Saisri_Resume.pdf" download>Download Resume</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero container" id="home" aria-label="Intro">
+    <div>
+      <span class="tag"><span class="tag-dot"></span> Student • Developer</span>
+      <h1>Hi, I'm <span style="background:linear-gradient(135deg,var(--brand),var(--brand-2));-webkit-background-clip:text;background-clip:text;color:transparent;">Janagani Saisri</span></h1>
+      <p class="lead">
+        Software engineering student crafting clean, modern web experiences with a love for
+        dark UI, glass effects, and smooth micro-interactions.
+      </p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#projects">View Projects</a>
+        <a class="btn" href="#contact">Contact Me</a>
+      </div>
+      <div class="row" style="margin-top:14px">
+        <a class="link" href="https://github.com/" target="_blank" rel="noreferrer">GitHub</a>
+        <a class="link" href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LinkedIn</a>
+        <a class="link" href="mailto:your-email@example.com">Email</a>
+      </div>
+    </div>
+    <div class="hero-card" aria-label="Profile">
+      <!-- Replace with your real image -->
+      <img src="https://uploads.onecompiler.io/42ykkwe42/42ykkxrr8/saisri.jpg" alt="Portrait of Janagani Saisri" />
+      <div class="chips" aria-label="Highlights">
+        <span class="chip">Web Dev</span><span class="chip">Python</span><span class="chip">UI/UX</span><span class="chip">Student</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container">
+      <div class="section-title">
+        <h2>About Me</h2><div class="rule"></div>
+      </div>
+      <div class="grid grid-cols-2">
+        <div class="card">
+          <h3>Who I am</h3>
+          <p class="muted">
+            I’m a software engineering student who enjoys turning ideas into interactive, accessible websites.
+            I focus on clarity, performance, and a little bit of ✨ polish.
+          </p>
+          <div class="chips">
+            <span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span>
+            <span class="chip">Python</span><span class="chip">Git</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>What I’m looking for</h3>
+          <p class="muted">
+            Opportunities to learn, collaborate, and build cool things. Open to internships, freelance, and hackathons.
+          </p>
+          <div class="row">
+            <a class="btn btn-primary" href="./assets/Janagani_Saisri_Resume.pdf" download>Download CV</a>
+            <a class="btn" href="#contact">Hire Me</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="container">
+      <div class="section-title">
+        <h2>Skills</h2><div class="rule"></div>
+      </div>
+      <div class="grid grid-cols-3">
+        <div class="card">
+          <h3>Frontend</h3>
+          <p class="muted">HTML5, CSS3, Responsive Design, JavaScript</p>
+          <div class="chips"><span class="chip">Flex/Grid</span><span class="chip">Accessibility</span><span class="chip">Animations</span></div>
+        </div>
+        <div class="card">
+          <h3>Backend & Tools</h3>
+          <p class="muted">Python basics, Git/GitHub, REST concepts</p>
+          <div class="chips"><span class="chip">Git</span><span class="chip">APIs</span><span class="chip">CLI</span></div>
+        </div>
+        <div class="card">
+          <h3>Extras</h3>
+          <p class="muted">UI/UX taste, documentation, teamwork</p>
+          <div class="chips"><span class="chip">Wireframing</span><span class="chip">Figma</span><span class="chip">Presentations</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="container">
+      <div class="section-title">
+        <h2>Projects</h2><div class="rule"></div>
+      </div>
+
+      <div class="grid grid-cols-3">
+        <!-- Project 1: Drowsiness Detection -->
+        <article class="card">
+          <div class="thumb">
+            <!-- Replace with your real screenshot -->
+            <img src="assets/drowsiness-detection.jpg" alt="Drowsiness Detection preview">
+          </div>
+          <h3>Drowsiness Detection</h3>
+          <p class="muted">
+            Computer-vision project that monitors eye-aspect ratio to detect driver drowsiness and trigger alerts in real time.
+          </p>
+          <div class="chips">
+            <span class="chip">Python</span><span class="chip">OpenCV</span><span class="chip">NumPy</span>
+          </div>
+          <div class="project-links">
+            <a class="link" href="#" target="_blank" rel="noreferrer">GitHub</a>
+            <a class="link" href="#" target="_blank" rel="noreferrer">Demo</a>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="card">
+          <div class="thumb">
+            <img src="assets/portfolio-site.jpg" alt="Personal Portfolio preview">
+          </div>
+          <h3>Personal Portfolio</h3>
+          <p class="muted">
+            Clean dark-mode portfolio with glass effects, responsive layout, and smooth anchors for sections.
+          </p>
+          <div class="chips">
+            <span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JS</span>
+          </div>
+          <div class="project-links">
+            <a class="link" href="#" target="_blank" rel="noreferrer">Source</a>
+            <a class="link" href="#" target="_blank" rel="noreferrer">Live</a>
+          </div>
+        </article>
+
+        <!-- Project 3 -->
+        <article class="card">
+          <div class="thumb">
+            <img src="assets/other-project.jpg" alt="Other project preview">
+          </div>
+          <h3>Other Projects</h3>
+          <p class="muted">
+            A collection of small utilities and experiments exploring UI, APIs, and data handling.
+          </p>
+          <div class="chips">
+            <span class="chip">Practice</span><span class="chip">Mini-apps</span><span class="chip">Learning</span>
+          </div>
+          <div class="project-links">
+            <a class="link" href="#" target="_blank" rel="noreferrer">Docs</a>
+            <a class="link" href="#" target="_blank" rel="noreferrer">Try</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOG -->
+  <section id="blog">
+    <div class="container">
+      <div class="section-title">
+        <h2>Blog</h2><div class="rule"></div>
+      </div>
+      <div class="grid grid-cols-3">
+        <article class="card">
+          <h3>Power BI Workshop – Key Takeaways</h3>
+          <p class="muted">2-line summary you can say in interviews: dashboards, DAX basics, and storytelling with data.</p>
+          <div class="chips"><span class="chip">Notes</span><span class="chip">Data Viz</span></div>
+        </article>
+        <article class="card">
+          <h3>Learning Python</h3>
+          <p class="muted">Loops, functions, and clean code habits I’m practicing during daily study.</p>
+          <div class="chips"><span class="chip">Python</span><span class="chip">Basics</span></div>
+        </article>
+        <article class="card">
+          <h3>College + Coding</h3>
+          <p class="muted">How I balance 8–5 college with projects and consistent practice.</p>
+          <div class="chips"><span class="chip">Routine</span><span class="chip">Focus</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-title">
+        <h2>Contact</h2><div class="rule"></div>
+      </div>
+      <div class="contact-block">
+        <div class="card">
+          <h3>Let’s work together</h3>
+          <p class="muted">I’m open to internships, collaborations, and freelance work. Reach out—I'll reply soon!</p>
+          <div class="row">
+            <a class="btn btn-primary" href="mailto:your-email@example.com">Email</a>
+            <a class="btn" href="https://wa.me/91XXXXXXXXXX" target="_blank" rel="noreferrer">WhatsApp</a>
+          </div>
+        </div>
+
+        <form class="card form" action="https://formspree.io/f/your-id" method="POST">
+          <label class="sr-only" for="name">Name</label>
+          <input class="input" id="name" name="name" type="text" placeholder="Your Name" required />
+
+          <label class="sr-only" for="email">Email</label>
+          <input class="input" id="email" name="email" type="email" placeholder="Your Email" required />
+
+          <label class="sr-only" for="message">Message</label>
+          <textarea class="input" id="message" name="message" placeholder="Your Message" required></textarea>
+
+          <button class="btn btn-primary" type="submit">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      © <span id="y"></span> Janagani Saisri · Built with ❤ in VS Code
+    </div>
+  </footer>
+
+  <!-- tiny inline JS (optional) -->
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
